@@ -1,0 +1,18 @@
+<%- include('layout') %>
+<h1 class="mb-4 text-primary text-center">Chatbot AI Sederhana</h1>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body" style="height:400px; overflow-y:auto;">
+        <% chatLog.forEach(c => { %>
+            <div class="mb-2">
+                <strong><%= c.sender === 'user' ? 'Anda' : 'Bot' %>:</strong> <%= c.message %>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<form action="/chat" method="POST" class="d-flex">
+    <input type="text" name="message" class="form-control me-2" placeholder="Tulis pesan..." required>
+    <input type="hidden" name="chatLog" value='<%= JSON.stringify(chatLog) %>'>
+    <button class="btn btn-primary">Kirim</button>
+</form>
